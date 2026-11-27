@@ -31,7 +31,6 @@ class TestNoise {
     if (offset > 4096) {
       offset -= (rnd.nextDouble() * 2048);
     }
-    offset -= offset % size;
   }
   
   static void printNoise() {
