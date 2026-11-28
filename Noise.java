@@ -113,6 +113,7 @@ public class Noise {  // Simplex noise in 2D, 3D and 4D
     return 70.0 * (n0 + n1 + n2);
   }
 
+  // Noise gen with octaves
   public static double noiseOctaves(double xin, double yin, double factor, int octaves) {
     double overall = 0;
     for (int i = 1; i <= octaves; i++) {
