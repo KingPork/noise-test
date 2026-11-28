@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 class Debug {
+  static int stateNum = 0;
   static void print(String tex, char type) {
     switch(type) {
       case 'e':
@@ -23,6 +24,12 @@ class Debug {
       System.out.print("- ");
       String[] cmd = scan.nextLine().split(" ");
       switch (cmd[0]) {
+        case "t":
+          stateNum++;
+          stateNum = (stateNum == 4) ? 0 : stateNum;
+          TestNoise.currState = TestNoise.states[stateNum];
+          System.out.println(TestNoise.currState);
+          break;
         case "g":
           TestNoise.genNoise();
           TestNoise.printNoise();
@@ -35,14 +42,23 @@ class Debug {
         case "s":
           TestNoise.size = Integer.parseInt(cmd[1]);
           break;
+        case "oc":
+          TestNoise.octaves = Integer.parseInt(cmd[1]);
+          break;
         case "f":
           TestNoise.factor = Double.parseDouble(cmd[1]);
+          break;
+        case "tf":
+          TestNoise.tFactor = Double.parseDouble(cmd[1]);
+          break;
+        case "hf":
+          TestNoise.hFactor = Double.parseDouble(cmd[1]);
           break;
         case "r":
           TestNoise.rndOff();
           System.out.println(TestNoise.offset);
           break;
-        case "o":
+        case "of":
           TestNoise.offset = Double.parseDouble(cmd[1]);
           System.out.println(TestNoise.offset);
           break;

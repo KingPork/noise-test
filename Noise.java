@@ -113,6 +113,27 @@ public class Noise {  // Simplex noise in 2D, 3D and 4D
     return 70.0 * (n0 + n1 + n2);
   }
 
+  public static double noiseOctaves(double xin, double yin, double factor, int octaves) {
+    double overall = 0;
+    for (int i = 1; i <= octaves; i++) {
+      overall += (noise(xin / factor, yin / factor)) / i;
+      factor /= 2;
+    }
+
+    if ((overall) < -1 || 1 < (overall)) {
+      // System.out.print(Debug.clr(1,2,"! "));
+      if (overall < -1) {
+        overall = -1;
+      } else {
+        overall = 1;
+      }
+    } else {
+      // System.out.print(". ");
+    }
+    // System.out.println(overall);
+    return overall;
+  }
+
   // Inner class to speed upp gradient computations
   // (array access is a lot slower than member access)
   private static class Grad
